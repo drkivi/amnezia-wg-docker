@@ -2,8 +2,10 @@ ARG GOLANG_VERSION=1.27.4
 # Docker only publishes the golang+alpine composite tag at alpine minor granularity
 # (no ".../alpine3.24.1"), so the builder stage pins the minor line here...
 ARG GOLANG_ALPINE_MINOR=3.24
-# ...while the runtime stage below pins the exact patch release.
-ARG ALPINE_VERSION=3.24.3
+# ...while the runtime stage below pins the exact patch release. The builder can
+# lag the runtime by one minor: there is no golang:1.27.4-alpine3.25 tag yet, and
+# both lines ship musl 1.2.6.
+ARG ALPINE_VERSION=3.25.0
 FROM golang:${GOLANG_VERSION}-alpine${GOLANG_ALPINE_MINOR} AS builder
 
 RUN apk update && apk add --no-cache \
