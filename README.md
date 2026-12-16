@@ -4,7 +4,7 @@ This repository is a fork of [amnezia-wg-docker](https://github.com/yury-sanniko
 
 Key features of this fork:
 - Full **AmneziaWG 3.1** support — random packet trailers (`RandomTrailers`) and disableable cookie replies (`DisableCookies`), on top of AWG 3.0's header protection (`HeaderProtectionKey`), random content padding (`ContentPaddingAddition`), and randomizable handshake timings, and the `S3`/`S4`, `H1`–`H4` range format, and `I1`–`I5` obfuscation chain parameters from AmneziaWG 2.0
-- Upgraded to Go 1.27.4 with all dependencies updated to latest secure versions (where upstream compatibility allows)
+- Upgraded to Go 1.27.5 with all dependencies updated to latest secure versions (where upstream compatibility allows)
 - Patches `awg-quick` at build time to run `set_config` before the `PreUp` hooks (`resolvconf -u`, iptables), avoiding a race where those hooks disrupt DNS resolution of hostname `Endpoint`s and silently tear the interface back down
 - Built from [drkivi/amneziawg-go](https://github.com/drkivi/amneziawg-go) — a maintained fork of [amnezia-vpn/amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) with up-to-date modules
 - Minimal runtime image based on Alpine 3.25.0
@@ -20,37 +20,31 @@ Currently supports: **ARMv7**, **ARM64**, and **MIPS**.
 ## Dependencies Used
 
 ```
-go 1.27.4
+go 1.27.5
     github.com/goccy/go-yaml v1.19.2
     go.uber.org/atomic v1.12.0
-    golang.getoutline.org/sdk v0.1.0
-    golang.getoutline.org/sdk/x v0.3.0
-    golang.org/x/crypto v0.60.0
-    golang.org/x/net v0.63.0
-    golang.org/x/sys v0.50.0
+    golang.getoutline.org/sdk v0.1.1
+    golang.getoutline.org/sdk/x v0.4.0
+    golang.org/x/crypto v0.62.0
+    golang.org/x/net v0.65.0
+    golang.org/x/sys v0.51.0
     golang.zx2c4.com/wintun v0.0.0-20230126152724-0fa3db229ce2
     gvisor.dev/gvisor v0.0.0-20260604230326-c7dbb92365cd
-    github.com/go-task/slim-sprig v0.0.0-20230315185526-52ccab3ef572 // indirect
     github.com/google/btree v1.1.3 // indirect
-    github.com/google/pprof v0.0.0-20211214055906-6f57359322fd // indirect
     github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 // indirect
-    github.com/onsi/ginkgo/v2 v2.12.0 // indirect
-    github.com/quic-go/qpack v0.5.1 // indirect
-    github.com/quic-go/quic-go v0.52.0 // indirect
+    github.com/quic-go/qpack v0.6.0 // indirect
+    github.com/quic-go/quic-go v0.66.0 // indirect
     github.com/shadowsocks/go-shadowsocks2 v0.1.5 // indirect
-    go.uber.org/mock v0.5.0 // indirect
-    golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1 // indirect
+    golang.org/x/exp v0.0.0-20261214193729-c46b427933ef // indirect
     golang.org/x/mobile v0.0.0-20261011034528-197770444867 // indirect
-    golang.org/x/mod v0.43.0 // indirect
+    golang.org/x/mod v0.44.0 // indirect
     golang.org/x/sync v0.25.0 // indirect
-    golang.org/x/text v0.44.0 // indirect
+    golang.org/x/text v0.45.0 // indirect
     golang.org/x/time v0.16.0 // indirect
-    golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490 // indirect
+    golang.org/x/tools v0.54.0 // indirect
 
     amneziawg-tools v3.1.20260812
 ```
-
-> **Note:** `quic-go` is pinned at `v0.52.0` rather than the latest release. `golang.getoutline.org/sdk/x`, even at the latest v0.3.0, still depends on the `quic.EarlyConnection` API, which was removed in `quic-go` v0.57.0 — so 2 of 4 previously-known `quic-go` CVEs (both QPACK HTTP/3 DoS issues, fixed upstream in v0.57.0/v0.59.1) can't be resolved until `outline-sdk/x` publishes a compatible release. The other 2 CVEs are fixed by the v0.52.0 bump.
 
 ## Building Docker Image
 
